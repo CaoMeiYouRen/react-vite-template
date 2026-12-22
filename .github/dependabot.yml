@@ -12,6 +12,17 @@ updates:
       interval: "daily"
       time: "05:00"
       timezone: "Asia/Shanghai"
+    ignore:
+      # TypeScript 7.x 暂不升级：
+      # eslint-config-cmyr 3.0.0 依赖的 typescript-eslint 8.x 仅支持 typescript >=4.8.4 <6.1.0，
+      # 且 ts-api-utils 2.5.0 在 TypeScript 7.1.2 下读取 Intrinsic 会崩溃，等待上游支持后再解除。
+      - dependency-name: "typescript"
+        update-types:
+          - "version-update:semver-major"
+      # Sass 2.x 暂不升级：vite 8.4.5 的 peerDependencies 仅支持 sass ^1.70.0，等待 Vite 支持后再解除。
+      - dependency-name: "sass"
+        update-types:
+          - "version-update:semver-major"
   - package-ecosystem: github-actions
     directory: /
     open-pull-requests-limit: 20
